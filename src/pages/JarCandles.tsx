@@ -5,7 +5,7 @@ import { Heart, ShoppingCart, Filter } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-import productsData from "@/data/JarCandles.json";
+import productsData from "@/data/jarCandles.json";
 
 // ✅ Same glob as Festive (works with nested /assets)
 const images = import.meta.glob("@/assets/**/*", {

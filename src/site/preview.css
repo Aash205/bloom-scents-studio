@@ -1,0 +1,26 @@
+.pv-bar.filters { margin: 0 auto 2.5rem; padding: .25rem; }
+.pv-buy { display: grid; gap: 1.5rem; }
+.pv-folds.faq { display: block; margin-top: 2rem; }
+
+.pv-hang { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.pv-hang h1 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); }
+.pv-hang > img { height: clamp(26rem, 74svh, 42rem); width: auto; justify-self: center; object-fit: contain; filter: drop-shadow(1.25rem 1.25rem 1rem var(--shade)); }
+.pv-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
+.pv-three h2 { font-size: 1.625rem; }
+.pv-three p { color: var(--muted); margin-top: .75rem; }
+
+.pv-beside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.pv-beside > img { position: sticky; top: 6rem; width: 100%; max-height: calc(100svh - 8rem); min-height: 26rem; object-fit: contain; border-radius: 1rem; }
+.pv-beside h1 { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4rem); }
+.pv-beside .pv-buy { margin-top: 2rem; }
+
+.pv-banner { display: grid; justify-items: center; text-align: center; padding: clamp(2rem, 5vw, 4rem) 1.5rem; border-radius: 1rem; background: oklch(var(--tone-l) var(--tone-c) var(--h)); }
+.pv-banner h1 { font-size: clamp(3rem, 1rem + 9vw, 9rem); }
+.pv-banner img { height: clamp(22rem, 58svh, 34rem); width: auto; margin: 1.5rem 0 2rem; filter: drop-shadow(1rem 1rem .875rem var(--shade)); }
+.pv-banner p { max-width: 26em; font-size: 1.125rem; }
+
+@media (max-width: 760px) {
+  .pv-hang, .pv-beside, .pv-three { grid-template-columns: minmax(0, 1fr); }
+  .pv-hang > img { order: -1; height: 24rem; }
+  .pv-beside > img { position: static; }
+}

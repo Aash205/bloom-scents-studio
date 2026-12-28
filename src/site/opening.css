@@ -1,0 +1,166 @@
+/* ---------- Amber and wine ----------
+   Brick for words, sand for blocks, wine for what should stand out, honey and rust in between. */
+:root {
+  --page: #f8f0e5; --block: #dfc6ac; --raise: #fdf9f4; --soft: #f1e3d2; --wall: #ead9c5; --ink: #6b2a1b; --muted: #87493a; --line: #e0cab9; --btn: #6d2436; --btn-ink: #fbeee4; --focus: #6d2436;
+  --night: #1c070b; --wine: #6d2436; --wine-deep: #4a1422; --rust: #b5573a; --honey: #e2a35a; --peach: #f6dfc0; --cream: #fbeee0;
+}
+
+/* ---------- Opening ---------- */
+.opening { --cut: 4.75rem; position: relative; isolation: isolate; overflow: clip; margin-top: calc(var(--cut) * -1); height: calc(100svh); min-height: 38rem; max-height: 64rem; color: var(--cream); --focus: #ffd9a3; background: radial-gradient(48% 62% at 74% 48%, #8b3440 0%, transparent 100%), radial-gradient(60% 70% at 8% 108%, #7a3520 0%, transparent 100%), linear-gradient(115deg, #2a0a12, #4a1422 55%, #300d16); }
+.opening-in { height: 100%; padding-top: var(--cut); padding-bottom: 1.25rem; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); }
+.opening-text { align-self: center; position: relative; z-index: 2; }
+.opening h1 { font-size: clamp(2.75rem, 1.1rem + 4.3vw, 5.5rem); line-height: 1.02; text-wrap: balance; max-width: 8em; }
+.opening h1 span { display: inline-block; white-space: pre; animation: rise .8s var(--ease) calc(var(--i) * .07s + .1s) backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 .5em; } }
+.opening-text p { margin-top: 1.375rem; max-width: 25em; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: #eccdb4; }
+.opening-do { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.opening .btn { background: var(--honey); color: #35100a; font-weight: 700; }
+.opening .btn-line { background: none; color: var(--cream); font-weight: 500; box-shadow: inset 0 0 0 1px rgb(251 238 224 / .5); }
+.opening-art { min-height: 0; padding-top: 1rem; display: grid; place-items: center; container-type: size; }
+.opening-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.opening-pick { grid-column: 2; display: flex; justify-content: center; align-items: center; gap: .25rem 1.75rem; margin-top: 1rem; }
+.opening-pick button { position: relative; min-height: 2.75rem; white-space: nowrap; color: #e3bfa6; transition: color .3s; }
+.opening-pick button::before, .opening-pick button::after { content: ""; position: absolute; inset: auto 0 .3rem; height: 2px; border-radius: 2px; background: rgb(251 238 224 / .18); }
+.opening-pick button::after { background: var(--honey); transform: scaleX(0); transform-origin: 0 50%; }
+.opening-pick :is([aria-pressed="true"], button:hover) { color: var(--cream); }
+/* The line fills while a photo is showing; when it is full the next one comes */
+.opening-pick [aria-pressed="true"]::after { transform: none; animation: fill 5.6s linear; }
+.opening-pick:is(:hover, :has(:focus-visible)) button::after, .opening-art:has(a:hover, :focus-visible) ~ .opening-pick button::after { animation-play-state: paused; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+.stack { position: relative; height: min(94cqh, 108cqw); aspect-ratio: 3 / 4; perspective: 1400px; }
+.stack { touch-action: pan-y; }
+.stack::before { content: ""; position: absolute; inset: -18% -40%; background: radial-gradient(closest-side, rgb(232 140 80 / .38), transparent); }
+.stack a { position: absolute; inset: 0; border-radius: 1rem; overflow: hidden; box-shadow: 0 2rem 4rem -1rem rgb(15 2 5 / .75); transform-origin: 50% 120%; transition: transform 1.1s cubic-bezier(.3, .9, .3, 1), filter 1.1s; }
+.stack .p0 { z-index: 3; }
+.stack .p1 { z-index: 2; transform: translate3d(27%, 1%, -120px) rotate(9deg); filter: brightness(.74); }
+.stack :is(.p1, .p2):hover { filter: brightness(1); }
+.stack .p2 { z-index: 1; transform: translate3d(-27%, 1%, -220px) rotate(-9deg); filter: brightness(.66); animation: fall 1.3s cubic-bezier(.5, 0, .2, 1); }
+@keyframes fall { 0% { z-index: 4; transform: none; filter: none; } 45% { z-index: 4; transform: translate3d(-58%, -8%, 120px) rotate(-19deg) rotateY(38deg); filter: none; } 46% { z-index: 0; } 100% { z-index: 0; } }
+
+/* The menu stays wine while it is over the wine part of the page */
+[data-dim] .head { --ink: var(--cream); --muted: #ecc9b0; --soft: rgb(255 235 210 / .14); --focus: #ffd9a3; color: var(--ink); }
+[data-dim] .head::before { background: #3a101c; }
+[data-dim] .head nav.open { background: var(--night); }
+.head::before { transition: opacity .3s, background .5s; }
+.head { transition: color .4s; }
+
+/* ---------- Occasions: five equal arches on one screen, then the wine fades to cream ---------- */
+.opening::after { content: ""; position: absolute; inset: auto 0 0; height: 16rem; z-index: -1; background: linear-gradient(transparent, var(--wine-deep)); }
+.days { --fade: clamp(11rem, 24svh, 17rem); --focus: #ffd9a3; color: var(--cream); padding-bottom: var(--fade); background: linear-gradient(var(--wine-deep) calc(100% - var(--fade)), #5d1c2b calc(100% - var(--fade) * .86), #7c3036 calc(100% - var(--fade) * .7), #a4564a calc(100% - var(--fade) * .53), #c98668 calc(100% - var(--fade) * .37), #e4b592 calc(100% - var(--fade) * .22), #f2d9bf calc(100% - var(--fade) * .1), var(--page)); }
+.days-in { padding-block: clamp(5.25rem, 11svh, 7rem) clamp(1rem, 4svh, 2.5rem); display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 3.6svh, 2.5rem); }
+.days-top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; }
+.days h2 { font-size: clamp(2.25rem, 1.2rem + 2.4vw, 3.5rem); line-height: 1.05; }
+.days-top p { max-width: 24em; color: #eccdb4; }
+.days ul { display: flex; justify-content: space-between; gap: clamp(.75rem, 1.4vw, 1.5rem); }
+.days li { flex: 1 1 0; min-width: 0; max-width: calc((100svh - 20rem) * .75); }
+.days li a { display: block; text-align: center; transition: opacity .5s; }
+.days li span { display: block; aspect-ratio: 3 / 4; border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0; overflow: hidden; box-shadow: 0 1.5rem 3rem -1rem rgb(15 2 5 / .7); transition: box-shadow .6s, translate .7s var(--ease); }
+.days img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease), filter .6s; }
+.days b { display: inline-block; margin-top: 1rem; font: 400 clamp(1.25rem, 1rem + .7vw, 1.75rem)/1.2 var(--serif); padding-bottom: .25rem; background: linear-gradient(var(--honey) 0 0) 0 100% / 0 2px no-repeat; transition: background-size .5s var(--ease); }
+/* The one you point at lights up like a candle, and the rest go dim */
+.days ul:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) img { filter: brightness(.55); }
+.days li a:is(:hover, :focus-visible) span { translate: 0 -.5rem; box-shadow: 0 0 5rem rgb(255 170 90 / .5); }
+.days li a:is(:hover, :focus-visible) img { scale: 1.06; }
+.days li a:is(:hover, :focus-visible) b { background-size: 100% 2px; }
+/* On the way in, the arches fill from the bottom, one after another, like wax being poured */
+.days:not(.in) li span { clip-path: inset(100% 0 0 0); }
+.days:not(.in) li img { scale: 1.25; }
+.days:not(.in) li b { opacity: 0; translate: 0 .75rem; }
+.days.in li span { clip-path: inset(-6rem); animation: pour-in 1.1s var(--ease) calc(var(--i) * .13s) backwards; }
+.days.in li b { animation: rise .7s var(--ease) calc(var(--i) * .13s + .5s) backwards; }
+@keyframes pour-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* ---------- How they are made ---------- */
+.making { padding-top: 1rem; scroll-margin-top: 4.5rem; }
+.making-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1rem; }
+.making-box { position: relative; height: clamp(26rem, calc(100svh - 15.5rem), 44rem); border-radius: 1.25rem; overflow: hidden; background: linear-gradient(90deg, #d9995a 50%, var(--wine) 50%); }
+.making-stage { position: absolute; inset: 0; }
+.making-still { position: absolute; inset: 0 0 7rem; display: grid; grid-template-columns: 1fr 1fr; }
+.making-still img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.making-two { position: relative; height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; pointer-events: none; }
+.making-two > div { position: relative; min-height: 0; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: clamp(1rem, 3.5svh, 3rem) 1rem 1.125rem; color: var(--cream); }
+/* A shadow at the front of the table keeps the words readable */
+.making-two > div::before { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, rgb(52 14 8 / .82) 62%); }
+.making-say { position: relative; z-index: 1; padding-top: .25rem; }
+.making-two h3 { font: 400 clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem)/1.1 var(--serif); }
+.making-two p { min-height: 1.6em; margin: .25rem auto 0; line-height: 1.6; text-wrap: balance; animation: settle .5s var(--ease); }
+.bit { position: absolute; filter: drop-shadow(.375rem .5rem .3rem rgb(40 8 6 / .5)); }
+.making-candle .b0 { width: clamp(4.5rem, 10vw, 9rem); left: 3%; top: 5%; transform: rotate(-18deg); }
+.making-candle .b1 { width: clamp(2.25rem, 4.5vw, 4.25rem); right: 7%; top: 9%; }
+.making-candle .b2 { width: clamp(5rem, 10vw, 9.5rem); right: 1.5%; bottom: 27%; transform: rotate(-52deg); }
+.making-candle .b3 { width: clamp(1.5rem, 3vw, 2.75rem); left: 7%; top: 47%; transform: rotate(40deg); }
+.making-candle .b4 { width: clamp(3.25rem, 6.5vw, 6rem); left: 3%; bottom: 6%; transform: rotate(24deg); }
+.making-freshener .b0 { height: clamp(6.5rem, 13vw, 11rem); right: 2%; top: 4%; transform: rotate(24deg); }
+.making-freshener .b1 { width: clamp(3.75rem, 7.5vw, 7rem); left: 5%; top: 7%; }
+.making-freshener .b2 { width: clamp(3.25rem, 6vw, 5.5rem); left: 5%; top: 46%; transform: rotate(-30deg); }
+.making-freshener .b3 { width: clamp(3.5rem, 7vw, 6.5rem); right: 3%; bottom: 6%; }
+.making-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 1.5vw, 1.25rem); margin-top: 1rem; }
+.making-steps button { width: 100%; min-height: 3rem; text-align: left; color: var(--muted); }
+.making-steps [aria-current] { font-weight: 700; color: var(--wine); }
+.making-steps i { display: block; height: 5px; margin-bottom: .625rem; border-radius: 5px; overflow: hidden; background: var(--line); }
+.making-steps b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--rust), var(--wine)); transform-origin: 0 50%; }
+
+/* ---------- Gifts and questions ---------- */
+.sec.gifts { padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+.gifts-pics { width: 100%; max-width: calc(100svh - 9rem); justify-self: end; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 2rem 4rem -1.5rem rgb(74 20 34 / .55); }
+.gifts-pics img { scale: 1.12; transition: scale 1.4s var(--ease); }
+.gifts-pics .now img { scale: 1; }
+.gifts .gifts-tabs { margin-top: 1.25rem; }
+.split .gifts-text { min-height: 0; margin-top: 1.25rem; }
+/* Everything about ordering fits on one screen */
+.gifts + .help { margin-top: clamp(3.5rem, 6vw, 5.5rem); padding-block: clamp(2.25rem, 4vw, 3.5rem); }
+.gifts + .help .help-in { gap: 1rem clamp(2rem, 5vw, 5rem); }
+.help .help-pic { width: min(100%, 17.5rem); margin-top: 1.25rem; }
+.help .help-tabs { margin: 0 0 .75rem; padding: 0; flex-wrap: wrap; }
+.help .help-list { min-height: 22rem; }
+.help summary { padding-block: .6875rem; font-size: 1.25rem; }
+.help details p { padding-bottom: .875rem; line-height: 1.5; }
+.gifts-count b { color: var(--rust); }
+.gifts + .help { background: var(--peach); }
+.hp-box { fill: #6d2436; }
+.hp-box-top { fill: #85324a; }
+.gifts + .help .arch { fill: #eebf82; }
+
+@media (max-width: 1360px) { .opening-pick { gap: .25rem 1.25rem; } }
+@media (max-width: 900px) { .opening { --cut: 4.25rem; } }
+/* Words on top, photos underneath */
+@media (max-width: 900px) and (min-height: 561px) {
+  .opening { height: auto; min-height: calc(100svh); max-height: none; }
+  .opening-in { height: auto; grid-template: auto auto auto / minmax(0, 1fr); padding-top: calc(var(--cut) + 1rem); }
+  .opening h1 { max-width: none; }
+  .opening-text p { margin-top: .875rem; }
+  .opening-do { margin-top: 1.375rem; }
+  .opening-art { height: min(58svh, 118vw); margin-top: 1.25rem; }
+  .opening-pick { grid-column: 1; justify-content: space-between; }
+}
+@media (max-width: 1100px) { .making-candle .b4, .making-freshener .b3 { display: none; } }
+@media (max-width: 760px) {
+  .opening h1 { font-size: clamp(2.375rem, 11vw, 3.25rem); }
+  .opening-do { gap: .5rem; flex-wrap: nowrap; }
+  .opening .btn { padding-inline: 1rem; white-space: nowrap; font-size: .9375rem; }
+  .opening-pick { gap: 0 .5rem; font-size: .8125rem; }
+  .making-box { height: 30rem; }
+  .making-two > div { padding: 1.75rem .375rem 1rem; }
+  .making-two p { font-size: .9375rem; line-height: 1.45; min-height: 5.8em; }
+  .making-top .btn { padding-inline: 1.125rem; white-space: nowrap; }
+  .making-steps button { font-size: .875rem; }
+  .making-candle :is(.b2, .b3, .b4), .making-freshener :is(.b2, .b3, .b4) { display: none; }
+  .gifts-pics { max-width: none; }
+  .help .help-pic { width: 10rem; }
+  .help .help-list { min-height: 0; }
+}
+/* Occasions become a row you swipe, with the next one peeking in */
+@media (max-width: 900px) {
+  .days { --side: clamp(1.25rem, 3.5vw, 3.5rem); }
+  .days-in { min-height: 0; padding-block: 3.5rem 1rem; }
+  .days-top { flex-direction: column; }
+  .days ul { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--side) * -1); padding: 1rem var(--side); scroll-padding-inline: var(--side); }
+  .days li { flex: 0 0 min(66vw, 19rem); max-width: none; scroll-snap-align: start; }
+}
+/* A phone on its side */
+@media (max-height: 560px) and (min-width: 600px) { .opening { min-height: 21rem; } .opening-in { padding-bottom: .25rem; } .opening h1 { font-size: 2.125rem; } .opening-text p { font-size: 1rem; margin-top: .625rem; } .opening-do { margin-top: 1rem; gap: .5rem; } .opening .btn { padding-inline: 1rem; font-size: .9375rem; min-height: 2.75rem; } .opening-pick { margin-top: 0; font-size: .875rem; } }
+@media (prefers-reduced-motion: reduce) { .opening h1 span, .stack a, .days li :is(span, b, img), .making-two p { animation: none; transition: none; } }
+
+/* Shop pages keep to the same colours */
+.page[data-tone]::before { background: none; }

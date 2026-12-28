@@ -1,42 +1,48 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ScrollToTop from "@/components/ScrollToTop";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import CustomCandles from "./pages/CustomCandles";
-import FestiveCandles from "./pages/FestiveCandles";
-import MouldCandles from "./pages/MouldCandles";
-import JarCandles from "./pages/JarCandles";
-import WaxSachets from "./pages/WaxSachets";
-import About from "./pages/About";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BagProvider } from "@/site/bag";
+import { Footer, Header } from "@/site/parts";
+import { Candles, Gifting, Home, Lost, Make, Sachets, Track } from "@/site/pages";
 
-const queryClient = new QueryClient();
+/** Designs to choose from, at /design and /preview. Only exist while developing. */
+const Design = import.meta.env.DEV ? lazy(() => import("@/site/lab/Design")) : null;
+const Preview = import.meta.env.DEV ? lazy(() => import("@/site/Preview")) : null;
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <BagProvider>
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* <Route path="/custom" element={<CustomCandles />} /> */}
-          <Route path="/festive" element={<FestiveCandles />} />
-          <Route path="/mould" element={<MouldCandles />} />
-          <Route path="/jar" element={<JarCandles />} />
-          <Route path="/wax-sachets" element={<WaxSachets />} />
-          {/* <Route path="/custom-sachets" element={<CustomSachets />} /> */}
-          {/* <Route path="/about" element={<About />} /> */}
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+        <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
+        <Header />
+        <main id="main" tabIndex={-1}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/sachets" element={<Sachets />} />
+            <Route path="/make" element={<Make />} />
+            <Route path="/candles" element={<Candles />} />
+            <Route path="/gifting" element={<Gifting />} />
+            <Route path="/track" element={<Track />} />
+            {/* Links from the old site keep working */}
+            <Route path="/wax-sachets" element={<Navigate to="/sachets" replace />} />
+            <Route path="/jar" element={<Navigate to="/candles?type=jars" replace />} />
+            <Route path="/mould" element={<Navigate to="/candles?type=shaped" replace />} />
+            <Route path="/festive" element={<Navigate to="/candles" replace />} />
+            {Preview && <Route path="/preview" element={<Suspense><Preview /></Suspense>} />}
+            {Design && <Route path="/design" element={<Suspense><Design /></Suspense>} />}
+            <Route path="*" element={<Lost />} />
+          </Routes>
+        </main>
+        <Footer />
+      </BagProvider>
+    </BrowserRouter>
 );
 
 export default App;
