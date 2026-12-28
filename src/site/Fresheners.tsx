@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { photo, SACHET_FILTERS, SACHETS, SHELF, type Product } from "./catalogue";
-import { Filters, ProductCard } from "./parts";
+import { CandleCard, Filters } from "./parts";
 import { BACKS, LOOKS } from "./design";
 import { still, useArrive, useTilt } from "./look";
 import Maker from "./Maker";
@@ -48,7 +48,7 @@ function Door() {
 const Shelf = ({ items, label }: { items: Product[]; label: string }) => {
   const grid = useRef<HTMLUListElement>(null);
   useTilt(grid);
-  return <ul className="shelf" ref={grid} aria-label={label}>{items.map((p) => <ProductCard key={p.key} p={p} />)}</ul>;
+  return <ul className="shelf small" ref={grid} aria-label={label}>{items.map((p) => <CandleCard key={p.key} p={p} />)}</ul>;
 };
 
 export default function Fresheners({ f, setF }: { f: string; setF: (id: string) => void }) {

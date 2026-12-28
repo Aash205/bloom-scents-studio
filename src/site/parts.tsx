@@ -101,35 +101,48 @@ export function ProductCard({ p }: { p: Product }) {
 
 const askLink = (p: Product, scent: string, wish = "") => whatsappLink(`Hi SparkUpp! How much is the ${p.name}?\nScent: ${scent}${wish ? `\nChange: ${wish}` : ""}`);
 
-/** Small card for the candles page: choose the fragrance and add it without opening anything. */
+const sachetLine = (p: Product, sizeId: string) => {
+  const s = SACHET_SIZES.find((x) => x.id === sizeId) ?? SACHET_SIZES[0];
+  return { key: `${p.key}-${s.id}`, name: p.name, detail: s.label, price: s.price, img: p.img };
+};
+
+/** Small card for candles and fresheners: choose fragrance (candles) or size (fresheners) and add without opening anything. */
 export function CandleCard({ p }: { p: Product }) {
   const bag = useBag();
   const [open, setOpen] = useState(false);
   const [scent, setScent] = useState(p.scent);
+  const [size, setSize] = useState<string>(SACHET_SIZES[0].id);
   const candle = !isSachet(p);
+  const chosenSize = SACHET_SIZES.find((x) => x.id === size) ?? SACHET_SIZES[0];
   return (
     <li className="card mini-card">
       <button onClick={() => setOpen(true)} aria-haspopup="dialog">
         <span className="card-pic sheen" data-tilt><Photo name={p.img} plate={p.group} alt="" sizes="(min-width: 760px) 23vw, 47vw" /></span>
         <span className="card-name">{p.name}</span>
       </button>
-      {candle ? <ScentSelect own={p.scent} value={scent} onChange={setScent} label={`Fragrance for ${p.name}`} /> : <span className="scent-fixed">{p.scent}</span>}
+      {candle
+        ? <ScentSelect own={p.scent} value={scent} onChange={setScent} label={`Fragrance for ${p.name}`} />
+        : (
+          <select className="scent-select size-select" value={size} onChange={(e) => setSize(e.target.value)} aria-label={`Size for ${p.name}`}>
+            {SACHET_SIZES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+          </select>
+        )}
       <div className="mini-buy">
-        {!p.ask && <span>{priceOf(p)}</span>}
+        {!p.ask && <span>{candle ? priceOf(p) : rupees(chosenSize.price)}</span>}
         {p.ask
           ? <a href={askLink(p, scent)} target="_blank" rel="noopener" aria-label={`Ask for the price of ${p.name} on WhatsApp`}>Ask for the price</a>
-          : <button onClick={() => (candle ? bag.add(candleLine(p, scent)) : setOpen(true))} aria-label={`${candle ? "Add" : "Choose a size for"} ${p.name}${candle ? " to bag" : ""}`}>{candle ? "Add" : "Size"}</button>}
+          : <button onClick={() => bag.add(candle ? candleLine(p, scent) : sachetLine(p, size))} aria-label={`Add ${p.name}${candle ? "" : `, ${chosenSize.label}`} to bag`}>Add</button>}
       </div>
-      {open && <Quick p={p} from={scent} close={() => setOpen(false)} />}
+      {open && <Quick p={p} from={scent} sizeFrom={size} close={() => setOpen(false)} />}
     </li>
   );
 }
 
 /** Product details in a dialog: photo, scent, size and add to bag. */
-export function Quick({ p, from, close }: { p: Product; from?: string; close: () => void }) {
+export function Quick({ p, from, sizeFrom, close }: { p: Product; from?: string; sizeFrom?: string; close: () => void }) {
   const bag = useBag();
   const ref = useRef<HTMLDialogElement>(null);
-  const [size, setSize] = useState<string>(SACHET_SIZES[0].id);
+  const [size, setSize] = useState<string>(sizeFrom ?? SACHET_SIZES[0].id);
   useEffect(() => {
     ref.current?.showModal();
     // Start on the window itself, so nothing looks already chosen
@@ -141,7 +154,7 @@ export function Quick({ p, from, close }: { p: Product; from?: string; close: ()
   const wish = note.trim();
   const add = () => {
     ref.current?.close();
-    bag.add(isSachet(p) ? { key: `${p.key}-${size}`, name: p.name, detail: s.label, price: s.price, img: p.img } : candleLine(p, scent, wish));
+    bag.add(isSachet(p) ? sachetLine(p, size) : candleLine(p, scent, wish));
   };
   return (
     <dialog ref={ref} className="quick" tabIndex={-1} aria-labelledby="quick-h" onClose={close} onClick={(e) => e.target === ref.current && ref.current.close()}>
